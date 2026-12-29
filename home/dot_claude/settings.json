@@ -228,6 +228,38 @@
     "whetstone-reviewers@whetstone": true,
     "evals@ai-evals-course": true
   },
+  "skillOverrides": {
+    "amazon-bedrock": "off",
+    "aws-auth": "off",
+    "aws-billing-and-cost-management": "off",
+    "aws-blocks": "off",
+    "aws-cdk": "off",
+    "aws-cloudformation": "off",
+    "aws-compute": "off",
+    "aws-containers": "off",
+    "aws-database": "off",
+    "aws-deployment": "off",
+    "aws-iam": "off",
+    "aws-messaging-and-streaming": "off",
+    "aws-networking": "off",
+    "aws-observability": "off",
+    "aws-sdk-js-v3-usage": "off",
+    "aws-sdk-python-usage": "off",
+    "aws-sdk-swift-usage": "off",
+    "aws-security": "off",
+    "aws-serverless": "off",
+    "creating-secrets-using-best-practices": "off",
+    "discernment-nudge": "off",
+    "launch-with-aws": "off",
+    "querying-aws-cloudwatch": "off",
+    "querying-aws-s3": "off",
+    "rds-oss": "off",
+    "route53": "off",
+    "routing-traffic-with-route53-and-cloudfront": "off",
+    "setting-up-cloudwatch-alarm-notifications": "off",
+    "signing-in-to-aws": "off",
+    "troubleshooting-application-failures": "off"
+  },
   "extraKnownMarketplaces": {
     "chrome-devtools-plugins": {
       "source": {
