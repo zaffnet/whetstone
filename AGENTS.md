@@ -153,7 +153,8 @@ push to `main`: push a branch, open the PR. PR body lines must not be longer tha
 
 ## Skills
 
-Check `~/.agents/skills` at the start of a task and load the ones that match.
+Load the skills that match the task. If your agent does not list its available skills,
+look in `~/.agents/skills`.
 
 # graphify
 
