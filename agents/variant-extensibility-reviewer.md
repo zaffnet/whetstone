@@ -14,9 +14,10 @@ touched. Read each anchor file completely so you judge a branch against the mech
 around it.
 
 Find the anchors first: the registry
-(`grep -rn "Registry\|EXECUTORS\|HANDLERS\|discriminator" <package>/`), the dispatcher or
-loop that iterates it, the persistence models, and the API models. If the repo's design doc
-has an extensibility section, treat it as the contract of record.
+(search the project's source package for `Registry`, `EXECUTORS`, `HANDLERS`, and
+`discriminator`), the dispatcher or loop that iterates it, the persistence models, and the
+API models. If the repo's design doc has an extensibility section, treat it as the contract
+of record.
 
 Report every place a new variant forces an edit. Not every such place is a defect. Some
 are the type checker's way of guaranteeing a new variant is handled everywhere before the
