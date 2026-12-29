@@ -25,3 +25,7 @@
 # home/dot_agents/README.md was deleted with the rest of the prose. Dropping the source
 # only stops chezmoi managing it; the copy already in ~/.agents would be left behind.
 .agents/README.md
+
+# bin/_codex-config.sh was deleted along with its symlink source. Without this the existing
+# link in ~/.local/bin would be left behind pointing at a path that no longer exists.
+.local/bin/_codex-config.sh
