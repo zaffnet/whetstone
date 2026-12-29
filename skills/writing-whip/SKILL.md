@@ -55,9 +55,11 @@ Write for a busy reader who wants the facts.
 - Cut filler transitions, and adverbs that only add weight.
 - Give as many examples as the point needs, rather than a set of three or a run of famous names.
 - Write "from X to Y" only when X and Y are ends of a real scale.
-- Use sentence case for headings, straight quotes, and -> for arrows.
-- Use a list when the material is a list. Start list items and paragraphs with plain text, not a
-  bold label.
+- Use sentence case for headings, and name the subject in them instead of opening with a question
+  word such as "What" or "Why".
+- Use straight quotes, and -> for arrows.
+- Use a list when the material is a list, and introduce it without saying how many items it has.
+  Start list items and paragraphs with plain text, not a bold label.
 - End on the last point.
 
 ## When the deliverable is an email or message
