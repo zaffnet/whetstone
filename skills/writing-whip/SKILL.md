@@ -58,8 +58,9 @@ Write for a busy reader who wants the facts.
 - Use sentence case for headings, and name the subject in them instead of opening with a question
   word such as "What" or "Why".
 - Use straight quotes, and -> for arrows.
-- Use a list when the material is a list, and introduce it without saying how many items it has.
-  Start list items and paragraphs with plain text, not a bold label.
+- Use a list when the material is a list, instead of paragraphs that open "The first" and "The
+  second". Introduce it without saying how many items it has. Start list items and paragraphs with
+  plain text, not a bold label.
 - End on the last point.
 
 ## When the deliverable is an email or message
