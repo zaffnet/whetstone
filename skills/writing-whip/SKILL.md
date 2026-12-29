@@ -53,8 +53,12 @@ Write for a busy reader who wants the facts.
 - Name the source of a claim, or drop the claim.
 - Match the stakes to the subject, and describe it instead of selling it.
 - Use a metaphor or an analogy only when it explains something a plain sentence can't.
-- Write full sentences, joined with commas or periods instead of em dashes. Vary their length, and
-  let some run long enough to carry a full thought.
+- Write full sentences. Where an em dash would go, use whichever fits the grammar: a comma, a
+  semicolon, a colon or a new sentence. Vary sentence length, and let some run long enough to carry
+  a full thought.
+- Cut filler transitions, and adverbs that only add weight.
+- Give as many examples as the point needs, rather than a set of three or a run of famous names.
+- Write "from X to Y" only when X and Y are ends of a real scale.
 - Use sentence case for headings, straight quotes, and -> for arrows.
 - Use a list when the material is a list. Start list items and paragraphs with plain text, not a
   bold label.
