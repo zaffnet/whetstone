@@ -46,7 +46,8 @@ Write for a busy reader who wants the facts.
 - Make the point first, then give the evidence. Make each point once, with the example that fits
   best.
 - State a claim directly, without first denying an alternative or asking a question you then answer.
-- Use plain words, "is" and "are" included, and keep one name for each thing.
+- Use plain words, "is" and "are" included, and keep one name for each thing. Use established terms
+  instead of coining labels.
 - Keep the author's voice in personal material and in documents someone else wrote, and use "we"
   only where the author does.
 - Name the source of a claim, or drop the claim.
