@@ -28,9 +28,9 @@ hook_recently_modified() {
   reference="$(mktemp)" || return 0
   perl -e 'utime(time() - $ARGV[0], time() - $ARGV[0], $ARGV[1]) or exit 1' \
     "$within" "$reference" 2>/dev/null || {
-    rm -f "$reference"
-    return 0
-  }
+      rm -f "$reference"
+      return 0
+    }
 
   while IFS= read -r -d '' path; do
     [[ $path -nt $reference ]] && printf '%s\0' "$path"

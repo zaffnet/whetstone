@@ -28,20 +28,20 @@ repos:
       - id: gitleaks
 
   - repo: https://github.com/shellcheck-py/shellcheck-py
-    rev: v0.11.0.1
+    rev: v0.12.0.1
     hooks:
       - id: shellcheck
         exclude: '\.zsh$'
 
   - repo: https://github.com/afadesigns/zshellcheck
-    rev: v1.8.0
+    rev: v1.8.1
     hooks:
       - id: zshellcheck
         args: [-no-banner, -no-color]
         exclude: ^home/dot_p10k\.zsh$
 
   - repo: https://github.com/scop/pre-commit-shfmt
-    rev: v3.14.1-1
+    rev: v3.15.0-1
     hooks:
       - id: shfmt
         args: [--indent=2, --case-indent, --binary-next-line, --write]
@@ -52,7 +52,7 @@ repos:
       - id: actionlint
 
   - repo: https://github.com/astral-sh/ruff-pre-commit
-    rev: v0.17.3
+    rev: v0.17.8
     hooks:
       - id: ruff-check
         args: [--fix]
