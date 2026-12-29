@@ -55,7 +55,8 @@ Write for a busy reader who wants the facts.
 - Write full sentences, joined with commas or periods instead of em dashes. Vary their length, and
   let some run long enough to carry a full thought.
 - Use sentence case for headings, straight quotes, and -> for arrows.
-- Use a list when the material is a list, and bold only what a reader scans for.
+- Use a list when the material is a list. Start list items and paragraphs with plain text, not a
+  bold label.
 - End on the last point.
 
 ## When the deliverable is an email or message
