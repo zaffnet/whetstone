@@ -35,24 +35,18 @@ prompt_bound_file() {
   local limit=$2
   local marker=$3
   local budget=$((limit - ${#marker} - 1))
-  local utf8_file
-
-  utf8_file=$(mktemp)
-  LC_ALL=C iconv -c -f UTF-8 -t UTF-8 "$file" >"$utf8_file"
 
   if ((budget < 0)); then
     budget=0
   fi
 
-  if (($(wc -c <"$utf8_file") <= limit)); then
-    cat "$utf8_file"
-    rm "$utf8_file"
+  if (($(wc -c <"$file") <= limit)); then
+    cat "$file"
     return
   fi
 
-  head -c "$budget" "$utf8_file"
+  head -c "$budget" "$file"
   printf '\n%s' "$marker"
-  rm "$utf8_file"
 }
 
 prompt_cap_file() {
