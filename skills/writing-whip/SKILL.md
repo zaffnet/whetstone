@@ -47,6 +47,8 @@ Write for a busy reader who wants the facts.
   best.
 - State a claim directly, without first denying an alternative or asking a question you then answer.
 - Use plain words, "is" and "are" included, and keep one name for each thing.
+- Keep the author's voice in personal material and in documents someone else wrote, and use "we"
+  only where the author does.
 - Name the source of a claim, or drop the claim.
 - Match the stakes to the subject, and describe it instead of selling it.
 - Use a metaphor or an analogy only when it explains something a plain sentence can't.
