@@ -331,8 +331,21 @@
 	"snyk.yesWelcomeNotification": false,
 	"workbench.editor.enablePreview": false,
 	"workbench.editorAssociations": {
-		"*.docx": "default"
+		"*.docx": "default",
+		"*.copilotmd": "vscode.markdown.preview.editor",
+		"*.pdf": "default"
 	},
 	"snyk.advanced.cliPath": "{{ .chezmoi.homeDir }}/Library/Application Support/snyk/vscode-cli/snyk-macos-arm64",
-	"python.defaultInterpreterPath": "{{ .chezmoi.homeDir }}/.local/bin/python3.14"
+	"python.defaultInterpreterPath": "{{ .chezmoi.homeDir }}/.local/bin/python3.14",
+	"github.copilot.nextEditSuggestions.enabled": true,
+	"latex-workshop.formatting.latex": "latexindent",
+	"snyk.securityAtInception.executionFrequency": "Manual",
+	"yaml.disableSchemaDetection": [
+		"**/.github/workflows/*.yml",
+		"**/.github/workflows/*.yaml",
+		"**/.gitea/workflows/*.yml",
+		"**/.gitea/workflows/*.yaml",
+		"**/.forgejo/workflows/*.yml",
+		"**/.forgejo/workflows/*.yaml"
+	]
 }
