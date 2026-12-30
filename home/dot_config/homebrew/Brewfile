@@ -72,9 +72,8 @@ cask "dbeaver-community"
 cask "caffeine"                # Keep the Mac awake
 cask "maccy"                   # Clipboard manager
 cask "gitkraken"
-cask "whatsapp"
 
-# Docker Desktop, Google Chrome, Claude, ChatGPT, and GitHub Desktop need sudo to install, which
+# Docker Desktop, Google Chrome, Claude, ChatGPT, GitHub Desktop, and WhatsApp need sudo to install, which
 # this non-interactive install cannot answer. Install them by hand.
 
 cask "font-fira-code"
@@ -92,5 +91,6 @@ uv "graphifyy"                 # graphify: codebase knowledge graph (command is 
 uv "black"                     # Formats the odd repo that pins black rather than ruff
 
 npm "corepack"
+npm "pyright"                  # Language server for the pyright-lsp Claude Code plugin
 npm "mermaid-filter"
 npm "aws-cdk"                  # cdk CLI
