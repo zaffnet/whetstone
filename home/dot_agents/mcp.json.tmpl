@@ -1,4 +1,4 @@
-{{- /* bin/sync-mcp refuses any mcpServers entry with a key outside type, url, command, args, env, headers. */ -}}
+{{- /* Also rendered into the Codex config, which does not understand `headers`. */ -}}
 {{- $work := get . "work" | default (dict) -}}
 {
   "mcpServers": {

@@ -31,13 +31,3 @@ regex = '''\b[a-z0-9.-]+\.(?:int|internal|corp|local|intranet)\.[a-z0-9.-]+\.[a-
 id = "ca-bundle-env"
 description = "CA bundle path exported into TLS env vars"
 regex = '''(?:SSL_CERT_FILE|REQUESTS_CA_BUNDLE|NODE_EXTRA_CA_CERTS|CURL_CA_BUNDLE|AWS_CA_BUNDLE)=\S+\.pem'''
-
-[allowlist]
-description = "Local tool state, never committed"
-paths = [
-  '''(^|/)\.venv/''',
-  '''(^|/)__pycache__/''',
-  '''(^|/)\.ruff_cache/''',
-  '''(^|/)\.mypy_cache/''',
-  '''(^|/)\.pytest_cache/''',
-]

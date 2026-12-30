@@ -14,13 +14,7 @@ sections where they carry information. One-line helpers skip Args/Returns. Type 
 
 If you assume something, say what you assumed.
 
-Write the minimum that solves the problem. Keep diffs surgical: every changed line traces to the request. Remove names
-this change made unused.
-
-Fix the root cause. Do not leave `# type: ignore`, bare `except: pass`, or unexplained `# noqa`.
-
-Do not add tests that only assert a constant or a fact ruff, mypy, or basedpyright already prove. No template docstrings
-that restate the function name.
+No template docstrings that restate the function name.
 
 ## Code taste
 
@@ -52,7 +46,6 @@ If keeping it is arguable, cut it. Survivors state a cause, a constraint, or a c
 
 - Accurate beats short. Four words is fine.
 - No metaphor that misleads about what the thing does.
-- Reuse the exact word the code, the doc, or the user already used.
 - A good name makes its comment redundant. Prefer the rename.
 - Find every opportunity to rename. Clear names will help readers understand the code better.
 
@@ -61,7 +54,8 @@ If keeping it is arguable, cut it. Survivors state a cause, a constraint, or a c
 - Imports at module top. A circular dependency is the only reason to move one inside. Avoid circular dependencies.
 - Early returns over nested conditionals. Keep functions short.
 - Write a real type or stub rather than `Any`.
-- No suppressions, and no laundering one suppression into another form. Fix the root cause.
+- No suppressions (`# type: ignore`, bare `except: pass`, `# noqa`), and no laundering one suppression into another form.
+  Fix the root cause.
 - Modern generics and `X | None`, not the legacy spellings.
 - Model variants as a discriminated union and match exhaustively, closing with `assert_never`, so adding a variant is a
   compile error at each site that must change and nowhere else.
@@ -87,7 +81,7 @@ If keeping it is arguable, cut it. Survivors state a cause, a constraint, or a c
 - Mutation-test the test: break the code and confirm it fails.
 - Partial verification reads exactly like proof. Say which part you checked.
 - One invalid input is enough. Do not walk every field constraint.
-- Do not test what the type checker or linter already proves.
+- Do not test a constant, or what the type checker or linter already proves.
 - Deleting a test is legitimate. Confirm it is no longer needed and delete it liberally.
 - Weigh a test against the lines it costs. Tests are code and carry the same bar.
 
@@ -99,7 +93,6 @@ If keeping it is arguable, cut it. Survivors state a cause, a constraint, or a c
 - Zero findings is the bar, whether or not the hook is set to block.
 - Probe the live system before claiming what it does.
 - Reading a doc is not evidence. Assume the spec is wrong until the system agrees with it.
-- Documents become stale. They may be inaccurate. Do not blindly trust them.
 - Talk is cheap. Show me the code.
 
 ### Prose and docs

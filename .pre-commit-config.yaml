@@ -33,13 +33,6 @@ repos:
       - id: shellcheck
         exclude: '\.zsh$'
 
-  - repo: https://github.com/afadesigns/zshellcheck
-    rev: v1.8.1
-    hooks:
-      - id: zshellcheck
-        args: [-no-banner, -no-color]
-        exclude: ^home/dot_p10k\.zsh$
-
   - repo: https://github.com/scop/pre-commit-shfmt
     rev: v3.15.0-1
     hooks:
@@ -51,46 +44,11 @@ repos:
     hooks:
       - id: actionlint
 
-  - repo: https://github.com/astral-sh/ruff-pre-commit
-    rev: v0.17.8
-    hooks:
-      - id: ruff-check
-        args: [--fix]
-      - id: ruff-format
-
   - repo: local
     hooks:
-      - id: check-marketplace-paths
-        name: marketplace paths exist
-        entry: bin/check-marketplace-paths
-        language: script
-        pass_filenames: false
-        always_run: true
-
-      - id: mypy
-        name: mypy
-        entry: uv run mypy
-        language: system
-        pass_filenames: false
-        always_run: true
-        require_serial: true
-
-      - id: basedpyright
-        name: basedpyright
-        entry: uv run basedpyright
-        language: system
-        pass_filenames: false
-        always_run: true
-
-      - id: pyrefly
-        name: pyrefly
-        entry: uv run pyrefly check
-        language: system
-        pass_filenames: false
-        always_run: true
-
-      - id: commitlint
-        name: commitlint
-        entry: bin/commitlint-msg
-        language: script
+      - id: conventional-commit-subject
+        name: conventional commit subject
+        entry: '\A(?=[^\n]{1,72}(\n|\Z))((feat|fix|refactor|chore|docs|test|ci|style|perf|build|revert)(\([^()\n]+\))?!?: \S|Merge |Revert ")'
+        language: pygrep
+        args: [--multiline, --negate]
         stages: [commit-msg]

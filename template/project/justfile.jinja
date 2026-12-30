@@ -18,8 +18,3 @@ test *ARGS:
 cov:
     uv run pytest -m "not integration and not live" --cov --cov-report=xml --cov-report=term-missing
     uv run diff-cover coverage.xml --compare-branch=origin/main --fail-under=80
-
-# Remove caches and build output
-clean:
-    rm -rf .pytest_cache .ruff_cache .mypy_cache .coverage coverage.xml htmlcov dist
-    find . \( -name .venv -o -name .git \) -prune -o -name __pycache__ -type d -prune -exec rm -rf {} +

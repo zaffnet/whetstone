@@ -1,0 +1,49 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+defaults write NSGlobalDomain KeyRepeat -int 2
+defaults write NSGlobalDomain InitialKeyRepeat -int 15
+defaults write NSGlobalDomain ApplePressAndHoldEnabled -bool false
+defaults write NSGlobalDomain AppleShowAllExtensions -bool true
+defaults write com.apple.desktopservices DSDontWriteNetworkStores -bool true
+
+mkdir -p "$HOME/Screenshots"
+defaults write com.apple.screencapture location -string "$HOME/Screenshots"
+defaults write com.apple.screencapture type -string png
+defaults write com.apple.screencapture disable-shadow -bool true
+
+defaults write com.apple.finder ShowPathbar -bool true
+defaults write com.apple.finder AppleShowAllFiles -bool true
+defaults write com.apple.finder FXDefaultSearchScope -string SCcf
+defaults write com.apple.finder NewWindowTarget -string PfAF
+defaults write com.apple.finder FXRemoveOldTrashItems -bool true
+
+defaults write com.apple.dock autohide -bool true
+defaults write com.apple.dock show-recents -bool false
+defaults write com.apple.dock expose-group-apps -bool true
+defaults write com.apple.dock tilesize -int 67
+killall Finder Dock 2>/dev/null || true
+
+if pgrep -qf iTerm.app; then
+  echo "iTerm2 settings skipped: it overwrites them on quit. Quit it and apply from Terminal.app." >&2
+  exit 0
+fi
+
+defaults write com.googlecode.iterm2 FocusFollowsMouse -bool true
+defaults write com.googlecode.iterm2 AggressiveFocusFollowsMouse -bool true
+defaults write com.googlecode.iterm2 FocusNewSplitPaneWithFocusFollowsMouse -bool true
+defaults write com.googlecode.iterm2 DimInactiveSplitPanes -bool true
+defaults write com.googlecode.iterm2 SplitPaneDimmingAmount -float 0.2518520555218447
+defaults write com.googlecode.iterm2 DimBackgroundWindows -bool false
+defaults write com.googlecode.iterm2 "Selection Respects Soft Boundaries" -bool true
+defaults write com.googlecode.iterm2 CopySelection -bool false
+defaults write com.googlecode.iterm2 CopyLastNewline -bool true
+defaults write com.googlecode.iterm2 ClickToSelectCommand -bool false
+defaults write com.googlecode.iterm2 EnableAPIServer -bool true
+defaults write com.googlecode.iterm2 HideActivityIndicator -bool false
+defaults write com.googlecode.iterm2 ShowFullScreenTabBar -bool false
+defaults write com.googlecode.iterm2 "Default Bookmark Guid" -string whetstone-default
+plutil -replace Workgroups \
+  -data '{{ include ".chezmoitemplates/iterm2-workgroups.json" | b64enc }}' \
+  "$HOME/Library/Preferences/com.googlecode.iterm2.plist"
+killall cfprefsd 2>/dev/null || true

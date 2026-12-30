@@ -11,20 +11,11 @@ gh repo clone {{ github_owner }}/{{ project_name }}
 cd {{ project_name }}
 uv sync --all-groups          # creates .venv from .python-version and uv.lock
 # GIT_CONFIG_NOSYSTEM hides a system-level core.hooksPath, which pre-commit refuses to install over.
-GIT_CONFIG_NOSYSTEM=1 uv run pre-commit install   # ruff, mypy, basedpyright, pyrefly, bandit, pip-audit, tests, diff-cover
+GIT_CONFIG_NOSYSTEM=1 uv run pre-commit install   # ruff, mypy, basedpyright, pyrefly, pip-audit, tests, diff-cover
 uv run pytest -qq
 ```
 
-See [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) for conventions and the full toolchain.
-
-## Layout
-
-| Path | Purpose |
-|---|---|
-| `{{ package_name }}/` | Source. Tests sit next to the code as `*_test.py`. |
-| `docs/` | Design docs and guides. |
-| `.claude/`, `.codex/` | Agent configuration: hooks, rules, reviewer subagents. |
-| `AGENTS.md` | Conventions every coding agent reads. `CLAUDE.md` imports it. |
+Tests sit next to the code as `*_test.py`. `AGENTS.md` holds the conventions.
 
 Generated from [whetstone](https://github.com/zaffnet/whetstone). To take a newer template
 version: `uvx copier update`, review the diff, commit.

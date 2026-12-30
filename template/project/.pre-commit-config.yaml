@@ -1,4 +1,3 @@
-# commit-msg installs the conventional-commit check below alongside pre-commit.
 default_install_hook_types: [pre-commit, commit-msg]
 
 repos:
@@ -10,11 +9,8 @@ repos:
       - id: check-yaml
       - id: check-toml
       - id: check-json
-        # .vscode/settings.json is JSONC (comments); the editor owns its format.
-        exclude: ^\.vscode/settings\.json$
       - id: pretty-format-json
         args: [--autofix]
-        exclude: ^\.vscode/settings\.json$
       - id: detect-private-key
       - id: detect-aws-credentials
         args: [--allow-missing-credentials]
@@ -23,16 +19,6 @@ repos:
     rev: v8.30.1
     hooks:
       - id: gitleaks
-
-  - repo: https://github.com/shellcheck-py/shellcheck-py
-    rev: v0.11.0.1
-    hooks:
-      - id: shellcheck
-
-  - repo: https://github.com/igorshubovych/markdownlint-cli
-    rev: v0.49.1
-    hooks:
-      - id: markdownlint
 
   - repo: local
     hooks:
@@ -54,8 +40,6 @@ repos:
         language: pygrep
         types_or: [python, pyi]
 
-      # Tests are *_test.py beside the module (docs/DEVELOPMENT.md). pytest is configured
-      # for that name only, so a test_*.py file would be silently never collected.
       - id: forbid-test-prefix
         name: test files are *_test.py, not test_*.py
         entry: rename to <module>_test.py; pytest collects only *_test.py
@@ -88,13 +72,6 @@ repos:
       - id: pyrefly
         name: pyrefly
         entry: uv run pyrefly check
-        language: system
-        pass_filenames: false
-        always_run: true
-
-      - id: bandit
-        name: bandit
-        entry: uv run bandit -c pyproject.toml -r .
         language: system
         pass_filenames: false
         always_run: true

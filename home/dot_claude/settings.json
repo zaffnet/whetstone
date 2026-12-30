@@ -54,16 +54,11 @@
     ],
     "SessionStart": [
       {
-        "matcher": "",
         "hooks": [
           {
             "type": "command",
             "command": "if [ -n \"$CLAUDE_ENV_FILE\" ] && [ -f \"$CLAUDE_PROJECT_DIR/.venv/bin/activate\" ]; then printf 'export VIRTUAL_ENV=\"%s/.venv\"\\nexport PATH=\"%s/.venv/bin:$PATH\"\\n' \"$CLAUDE_PROJECT_DIR\" \"$CLAUDE_PROJECT_DIR\" >> \"$CLAUDE_ENV_FILE\"; fi"
-          }
-        ]
-      },
-      {
-        "hooks": [
+          },
           {
             "type": "command",
             "command": "~/.config/iterm2/cc-status"
@@ -73,27 +68,7 @@
     ],
     "Notification": [
       {
-        "matcher": "permission_prompt",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "afplay /System/Library/Sounds/Glass.aiff",
-            "async": true
-          }
-        ]
-      },
-      {
-        "matcher": "elicitation_dialog",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "afplay /System/Library/Sounds/Glass.aiff",
-            "async": true
-          }
-        ]
-      },
-      {
-        "matcher": "idle_prompt",
+        "matcher": "permission_prompt|elicitation_dialog|idle_prompt",
         "hooks": [
           {
             "type": "command",
@@ -113,7 +88,6 @@
     ],
     "Stop": [
       {
-        "matcher": "",
         "hooks": [
           {
             "type": "command",
@@ -125,11 +99,7 @@
             "type": "command",
             "command": "afplay /System/Library/Sounds/Funk.aiff",
             "async": true
-          }
-        ]
-      },
-      {
-        "hooks": [
+          },
           {
             "type": "command",
             "command": "~/.config/iterm2/cc-status"
@@ -139,17 +109,12 @@
     ],
     "StopFailure": [
       {
-        "matcher": "",
         "hooks": [
           {
             "type": "command",
             "command": "afplay /System/Library/Sounds/Sosumi.aiff",
             "async": true
-          }
-        ]
-      },
-      {
-        "hooks": [
+          },
           {
             "type": "command",
             "command": "~/.config/iterm2/cc-status"
@@ -213,72 +178,17 @@
   },
   "subagentStatusLine": {
     "type": "command",
-    "command": "bash ~/.claude/subagent-statusline.sh"
+    "command": "jq -c -L ~/.claude 'include \"statusline\"; subagents'"
   },
   "enabledPlugins": {
-    "chrome-devtools-mcp@claude-plugins-official": false,
     "github@claude-plugins-official": true,
     "playwright@claude-plugins-official": false,
     "pyright-lsp@claude-plugins-official": true,
     "typescript-lsp@claude-plugins-official": false,
     "claude-md-management@claude-plugins-official": false,
-    "code-review@claude-code-plugins": false,
-    "whetstone-hooks@whetstone": true,
-    "whetstone-skills@whetstone": true,
-    "whetstone-reviewers@whetstone": true,
     "evals@ai-evals-course": true
   },
-  "skillOverrides": {
-    "amazon-bedrock": "off",
-    "aws-auth": "off",
-    "aws-billing-and-cost-management": "off",
-    "aws-blocks": "off",
-    "aws-cdk": "off",
-    "aws-cloudformation": "off",
-    "aws-compute": "off",
-    "aws-containers": "off",
-    "aws-database": "off",
-    "aws-deployment": "off",
-    "aws-iam": "off",
-    "aws-messaging-and-streaming": "off",
-    "aws-networking": "off",
-    "aws-observability": "off",
-    "aws-sdk-js-v3-usage": "off",
-    "aws-sdk-python-usage": "off",
-    "aws-sdk-swift-usage": "off",
-    "aws-security": "off",
-    "aws-serverless": "off",
-    "creating-secrets-using-best-practices": "off",
-    "discernment-nudge": "off",
-    "launch-with-aws": "off",
-    "querying-aws-cloudwatch": "off",
-    "querying-aws-s3": "off",
-    "rds-oss": "off",
-    "route53": "off",
-    "routing-traffic-with-route53-and-cloudfront": "off",
-    "setting-up-cloudwatch-alarm-notifications": "off",
-    "signing-in-to-aws": "off",
-    "troubleshooting-application-failures": "off"
-  },
   "extraKnownMarketplaces": {
-    "chrome-devtools-plugins": {
-      "source": {
-        "source": "github",
-        "repo": "ChromeDevTools/chrome-devtools-mcp"
-      }
-    },
-    "claude-community": {
-      "source": {
-        "source": "github",
-        "repo": "anthropics/claude-plugins-community"
-      }
-    },
-    "agent-toolkit-for-aws": {
-      "source": {
-        "source": "github",
-        "repo": "aws/agent-toolkit-for-aws"
-      }
-    },
     "ai-evals-course": {
       "source": {
         "source": "github",

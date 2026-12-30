@@ -1,0 +1,13 @@
+# macOS and Homebrew ship no hunspell dictionaries. en_CA is the locale /etc/zprofile sets.
+{{- $sums := dict
+  "en_US.aff" "e746c882dd6f303c2c46e7452804b9201115a6942cfeb15f18f8edf774d2e24e"
+  "en_US.dic" "f0b1a234bd178bdd01875b2a392a9647f888b8fe879f79c52aae62c2759b3647"
+  "en_CA.aff" "e746c882dd6f303c2c46e7452804b9201115a6942cfeb15f18f8edf774d2e24e"
+  "en_CA.dic" "53096689870246a78fa408b1e7a8c49bc140bd466a84a384cfb509445fff7173" }}
+{{ range $file, $sum := $sums }}
+["Library/Spelling/{{ $file }}"]
+type = "file"
+url = "https://raw.githubusercontent.com/LibreOffice/dictionaries/208a9fd80b2a182fe20f224cd615119c6323ae2e/en/{{ $file }}"
+checksum.sha256 = "{{ $sum }}"
+refreshPeriod = "8760h"
+{{ end }}
