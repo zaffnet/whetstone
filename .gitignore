@@ -2,22 +2,14 @@
 *.local.*
 /.env
 /.env.*
-!/.env.example
 *.pem
 *.key
-
-.venv/
 __pycache__/
-.ruff_cache/
-.mypy_cache/
-.copier-answers.yml
-uv.lock.bak
 
 /.claude/
 /.codex/
 /.cursor/
-/.vscode/*
-!/.vscode/extensions.json
+/.vscode/
 /CLAUDE.local.md
 /AGENTS.override.md
 /.reference-repos

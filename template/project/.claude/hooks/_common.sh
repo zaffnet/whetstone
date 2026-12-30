@@ -1,1 +1,0 @@
-../../../../hooks/_common.sh

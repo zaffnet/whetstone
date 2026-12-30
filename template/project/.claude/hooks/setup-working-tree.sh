@@ -1,1 +1,0 @@
-../../../../hooks/setup-working-tree.sh

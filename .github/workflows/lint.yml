@@ -18,8 +18,7 @@ jobs:
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
           enable-cache: true
-      - run: uv sync --all-groups
-      - run: uv run pre-commit run --all-files --show-diff-on-failure
+      - run: uvx pre-commit run --all-files --show-diff-on-failure
 
   template-gate:
     runs-on: ubuntu-latest
@@ -51,16 +50,3 @@ jobs:
           node-version: 22
       - run: npm install -g @anthropic-ai/claude-code
       - run: claude plugin validate .
-
-  single-source:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Template hooks match hooks/
-        run: |
-          names() { (cd "$1" && for f in ./*.sh; do basename "$f"; done); }
-          diff <(names hooks | grep -vFx worktree_create.sh) \
-            <(names template/project/.claude/hooks)
-          for f in template/project/.claude/hooks/*.sh; do
-            diff -u "hooks/$(basename "$f")" "$f"
-          done

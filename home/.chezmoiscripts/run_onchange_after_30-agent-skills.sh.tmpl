@@ -2,20 +2,11 @@
 # skills.txt hash: {{ include "dot_agents/skills.txt" | sha256sum }}
 set -euo pipefail
 
-list="{{ .chezmoi.homeDir }}/.agents/skills.txt"
-if command -v npx >/dev/null; then
-  while read -r repo skills || [[ -n $repo ]]; do
-    [[ -z $repo || $repo == \#* ]] && continue
-    if [[ -n $skills ]]; then
-      flags=()
-      for skill in $skills; do flags+=(-s "$skill"); done
-      npx -y skills@latest add "$repo" -g -y -a claude-code "${flags[@]}" </dev/null \
-        || echo "skills: failed to add $repo" >&2
-    else
-      npx -y skills@latest add "$repo" -g -y -a claude-code -s '*' </dev/null \
-        || echo "skills: failed to add $repo" >&2
-    fi
-  done <"$list"
-else
-  echo "skills: npx not found, skipping third-party skills" >&2
-fi
+while read -r repo skills; do
+  flags=()
+  for skill in $skills; do flags+=(-s "$skill"); done
+  npx -y skills@latest add "$repo" -g -y -a claude-code "${flags[@]}" </dev/null \
+    || echo "skills: failed to add $repo" >&2
+done <"$HOME/.agents/skills.txt"
+
+gh extension install github/gh-stack || echo "gh-stack: not installed" >&2

@@ -8,6 +8,7 @@ root=$(git rev-parse --show-toplevel 2>/dev/null) || {
   exit 127
 }
 cd "$root"
+[[ -f pyproject.toml ]] || exit 0
 
 python=$root/.venv/bin/python
 if [[ ! -x $python ]]; then

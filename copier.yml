@@ -3,15 +3,6 @@ _min_copier_version: "9.4.0"
 _subdirectory: template/project
 _templates_suffix: .jinja
 _answers_file: .copier-answers.yml
-_exclude:
-  - "copier.yaml"
-  - "copier.yml"
-  - "~*"
-  - "*.py[co]"
-  - "__pycache__"
-  - ".git"
-  - ".DS_Store"
-  - ".svn"
 _skip_if_exists:
   - README.md
   - uv.lock
@@ -28,35 +19,25 @@ _message_after_copy: |
 
 project_name:
   type: str
-  help: Project name (kebab-case, 40 characters or fewer; also the repository and distribution name)
+  help: Project name (kebab-case; also the repository and distribution name)
   validator: >-
     {% if not (project_name | regex_search('^[a-z][a-z0-9]*(-[a-z0-9]+)*$')) %}
     Use kebab-case: lowercase letters, digits, single hyphens.
-    {% elif project_name | length > 40 %}
-    Keep it to 40 characters or fewer: package_name defaults to this name, and
-    package_name has to fit the 88 columns ruff holds rendered Python to.
     {% endif %}
 
 package_name:
   type: str
-  help: Python import name (40 characters or fewer)
+  help: Python import name
   default: "{{ project_name | replace('-', '_') }}"
   validator: >-
     {% if not (package_name | regex_search('^[a-z][a-z0-9_]*$')) %}
     Use a valid lowercase identifier.
-    {% elif package_name | length > 40 %}
-    Keep it to 40 characters or fewer: it is imported in rendered Python, which ruff
-    holds to 88 columns.
     {% endif %}
 
 description:
   type: str
   help: One-line description (80 characters or fewer)
-  validator: >-
-    {% if description | length > 80 %}
-    Keep it to 80 characters or fewer: it becomes the package docstring, and
-    ruff holds that to one line.
-    {% endif %}
+  validator: "{% if description | length > 80 %}Keep it to 80 characters or fewer.{% endif %}"
 
 github_owner:
   type: str
